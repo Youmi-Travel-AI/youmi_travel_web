@@ -24,7 +24,7 @@ const cards = [
 
 export default function WhyYoumiSection() {
   return (
-    <section className="bg-[#121317] px-8 md:px-16 lg:px-24 py-20 md:py-28">
+    <section id="why-youmi" className="bg-[#121317] px-8 md:px-16 lg:px-24 py-20 md:py-28">
       <div className="max-w-7xl mx-auto">
         <p className="text-primary text-sm tracking-widest uppercase mb-4">
           WHY YOUMI
