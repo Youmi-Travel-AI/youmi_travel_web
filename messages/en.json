@@ -1,0 +1,125 @@
+{
+  "header": {
+    "nav": {
+      "whyYoumi": "Why Youmi",
+      "highlights": "Highlights",
+      "features": "Features",
+      "testimonials": "Testimonials",
+      "download": "Download"
+    }
+  },
+  "hero": {
+    "title1": "Travel,",
+    "title2": "Refined.",
+    "subtitle": "Youmi redefines the travel experience with minimalist aesthetics,\nmaking every journey a carefully curated adventure.",
+    "comingSoon": "Coming Soon",
+    "exploreMore": "Explore More",
+    "availableOn": "App Store & Google Play — Coming Soon"
+  },
+  "whyYoumi": {
+    "prefix": "WHY YOUMI",
+    "title1": "Why Choose",
+    "title2": "Youmi",
+    "cards": {
+      "planning": {
+        "prefix": "INSTANT PLANNING",
+        "title": "Instant Planning",
+        "subtitle": "AI-powered itinerary planning generates optimal travel routes in seconds, eliminating tedious preparation."
+      },
+      "experience": {
+        "prefix": "CURATED EXPERIENCE",
+        "title": "Curated Experience",
+        "subtitle": "Every recommendation is carefully selected, presenting truly worthwhile attractions, restaurants, and accommodations."
+      },
+      "worryFree": {
+        "prefix": "WORRY-FREE TRAVEL",
+        "title": "Worry-Free Travel",
+        "subtitle": "Real-time support, insurance coverage, and emergency assistance so you can focus on enjoying every moment."
+      }
+    }
+  },
+  "highlights": {
+    "prefix": "Product Highlights",
+    "title1": "Built for",
+    "title2": "Travelers",
+    "cards": {
+      "curated": { "prefix": "Curated Places", "title": "Curated Places & Experiences", "subtitle": "Structured and ready for itinerary planning" },
+      "idea": { "prefix": "From Idea to Itinerary", "title": "From Idea to Itinerary", "subtitle": "No more researching or switching tools" },
+      "dayByDay": { "prefix": "Day-by-Day Planning", "title": "Smart Day-by-Day Planning", "subtitle": "Auto-optimized routes, pacing & flow" },
+      "realtime": { "prefix": "Real-time Edit", "title": "Edit Anytime, Instantly Re-optimized", "subtitle": "Your itinerary adapts as you go" },
+      "collaboration": { "prefix": "Collaboration", "title": "Plan Together, Not in Chat", "subtitle": "Collaborate, edit, and decide in one place" },
+      "workflow": { "prefix": "Trip Workflow", "title": "Discover → Save → Plan", "subtitle": "All trip decisions in one workspace" },
+      "route": { "prefix": "Route Optimization", "title": "Smarter Route Planning", "subtitle": "Less wasted time, more meaningful experiences" },
+      "reminders": { "prefix": "Smart Reminders", "title": "Stay on Track Automatically", "subtitle": "Never miss key spots or reservations" },
+      "avatarLabel": "+15",
+      "collaborationDetail": "Supports multi-user real-time editing"
+    },
+    "hero": {
+      "prefix": "AI-Powered Planning for Real Decisions",
+      "title": "Turn messy ideas into a real itinerary",
+      "subtitle": "AI plans, organizes, and continuously optimizes — you just make choices"
+    }
+  },
+  "features": {
+    "prefix": "App Features",
+    "title1": "Every Detail,",
+    "title2": "Built for Travel",
+    "aiFlow": {
+      "row1": {
+        "prefix": "Your Way to Start",
+        "title": "Two Ways to Begin Your Trip",
+        "subtitle": "Choose guided steps to pick destination, dates & preferences, or simply describe your trip idea to AI in your own words."
+      },
+      "row2": {
+        "prefix": "AI Planning & Refinement",
+        "title": "Generate, Converse, Continuously Optimize",
+        "subtitle": "AI creates a complete itinerary with routes, timing & daily plans. Not satisfied? Chat with AI to adjust — your trip updates instantly."
+      }
+    },
+    "items": {
+      "itinerary": {
+        "prefix": "Smart Itinerary",
+        "title": "Smart Itinerary Planning",
+        "subtitle": "Intuitive map interface paired with AI recommendations, automatically connecting attractions, transit & timing. Day-by-day plans from Day 1 to Day N."
+      },
+      "discovery": {
+        "prefix": "Curated Discovery",
+        "title": "Curated Place Discovery",
+        "subtitle": "Browse AI-curated local food, attractions & experiences. Easily select favorites and add them to your itinerary with one tap."
+      },
+      "collaboration": {
+        "prefix": "Collaboration",
+        "title": "Collaborative Trip Planning",
+        "subtitle": "Invite travel companions to co-edit itineraries with real-time sync. Effortless member management for perfectly coordinated group trips."
+      }
+    }
+  },
+  "testimonials": {
+    "prefix": "Testimonials",
+    "title": "What Travelers Say",
+    "items": {
+      "chen": { "quote": "Used Youmi to plan a Japan trip — flights to itinerary, all automatically arranged. Saved days of research. The interface is beautiful!", "name": "Sarah Chen", "location": "Taipei" },
+      "li": { "quote": "The local discovery feature is amazing. It showed me hidden gem restaurants only locals know about — nothing like a tourist itinerary.", "name": "Kevin Li", "location": "Kaohsiung" },
+      "wang": { "quote": "The booking experience was seamless, from selection to confirmation in one go. Customer service was quick too, very reassuring.", "name": "Emily Wang", "location": "Taichung" },
+      "zhang": { "quote": "Used the collaboration feature to plan a graduation trip with friends. Everyone could edit in real-time — no more arguing in group chats.", "name": "Jason Zhang", "location": "Hsinchu" },
+      "lin": { "quote": "AI-recommended itinerary pacing was perfect — not too rushed, not too loose. The day-by-day planning made every day exciting.", "name": "Grace Lin", "location": "Tainan" }
+    }
+  },
+  "cta": {
+    "availableNow": "Available Now",
+    "title1": "Start Your",
+    "title2": "Refined Journey",
+    "subtitle": "Download Youmi and experience a brand new way to plan travel. Start free, explore the world anytime, anywhere.",
+    "comingSoon": "Coming Soon"
+  },
+  "footer": {
+    "description": "Redefining travel with minimalist aesthetics, making every journey a carefully curated adventure.",
+    "product": "Product",
+    "features": "Features",
+    "downloadApp": "Download App",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "copyright": "© 2026 Youmi. All rights reserved."
+  }
+}

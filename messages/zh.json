@@ -1,0 +1,125 @@
+{
+  "header": {
+    "nav": {
+      "whyYoumi": "優勢",
+      "highlights": "亮點",
+      "features": "功能",
+      "testimonials": "評價",
+      "download": "下載"
+    }
+  },
+  "hero": {
+    "title1": "Travel,",
+    "title2": "Refined.",
+    "subtitle": "Youmi 以簡美學重新詮釋旅遊體驗，\n讓每一次探索都成為精心策劃的旅程",
+    "comingSoon": "即將推出",
+    "exploreMore": "探索更多",
+    "availableOn": "App Store & Google Play — Coming Soon"
+  },
+  "whyYoumi": {
+    "prefix": "WHY YOUMI",
+    "title1": "為什麼選擇",
+    "title2": "Youmi",
+    "cards": {
+      "planning": {
+        "prefix": "INSTANT PLANNING",
+        "title": "極速規劃",
+        "subtitle": "AI 驅動的智慧行程規劃，數秒內生成最佳旅遊路線，省去繁瑣的前置作業。"
+      },
+      "experience": {
+        "prefix": "CURATED EXPERIENCE",
+        "title": "精緻體驗",
+        "subtitle": "每一個推薦都經過嚴格篩選，呈現真正值得探索的景點、餐廳與住宿。"
+      },
+      "worryFree": {
+        "prefix": "WORRY-FREE TRAVEL",
+        "title": "無憂旅程",
+        "subtitle": "即時客服、保險保障與緊急應變支援，讓您專注享受每一刻旅途時光。"
+      }
+    }
+  },
+  "highlights": {
+    "prefix": "Product Highlights",
+    "title1": "專為旅行者",
+    "title2": "打造的一切",
+    "cards": {
+      "curated": { "prefix": "Curated Places", "title": "精選地點與體驗", "subtitle": "結構化整理，直接用於行程規劃" },
+      "idea": { "prefix": "From Idea to Itinerary", "title": "從靈感到完整行程", "subtitle": "不用再查資料、切換工具" },
+      "dayByDay": { "prefix": "Day-by-Day Planning", "title": "智慧日程規劃", "subtitle": "自動優化路線、節奏與順序" },
+      "realtime": { "prefix": "Real-time Edit", "title": "隨時修改，立即重新優化", "subtitle": "行程會跟著你的決定即時調整" },
+      "collaboration": { "prefix": "Collaboration", "title": "不用再卡在聊天室", "subtitle": "一起編輯、討論、做決定" },
+      "workflow": { "prefix": "Trip Workflow", "title": "探索 → 收藏 → 規劃", "subtitle": "所有旅程決策都在同一個空間完成" },
+      "route": { "prefix": "Route Optimization", "title": "更聰明的路線安排", "subtitle": "少走冤枉路，多玩真正重要的地方" },
+      "reminders": { "prefix": "Smart Reminders", "title": "自動提醒與安排", "subtitle": "不錯過重要景點與預約" },
+      "avatarLabel": "+15",
+      "collaborationDetail": "支援多人同步編輯與決策"
+    },
+    "hero": {
+      "prefix": "為「真實決策」設計的 AI 行程規劃",
+      "title": "把零散靈感，變成真正可執行的行程",
+      "subtitle": "AI 會幫你規劃、整理，並持續優化行程 — 你只需要做選擇"
+    }
+  },
+  "features": {
+    "prefix": "App Features",
+    "title1": "每一個細節，",
+    "title2": "皆為旅行而生",
+    "aiFlow": {
+      "row1": {
+        "prefix": "Your Way to Start",
+        "title": "兩種方式，開啟你的旅程",
+        "subtitle": "透過引導式步驟選擇目的地、日期與偏好，或直接用自然語言告訴 AI 你的旅行想法。無論哪種方式，都能快速開始規劃。"
+      },
+      "row2": {
+        "prefix": "AI Planning & Refinement",
+        "title": "生成、對話、持續優化",
+        "subtitle": "AI 自動產出完整行程，包含路線、時間與每日安排。不滿意？直接跟 AI 對話調整，行程即時更新，直到每個細節都符合你的期待。"
+      }
+    },
+    "items": {
+      "itinerary": {
+        "prefix": "Smart Itinerary",
+        "title": "智慧行程規劃",
+        "subtitle": "直覺式地圖介面搭配 AI 推薦引擎，自動串連景點、交通與時間。每天行程清晰呈現，從 Day1 到 Day N，讓旅行規劃從繁瑣變得充滿樂趣。"
+      },
+      "discovery": {
+        "prefix": "Curated Discovery",
+        "title": "精選景點探索",
+        "subtitle": "瀏覽 AI 嚴選的當地美食、景點與體驗，輕鬆勾選心儀項目，一鍵加入行程。支援 Recommend、Favorites、Follow 三種瀏覽模式，找到最適合你的旅行風格。"
+      },
+      "collaboration": {
+        "prefix": "Collaboration",
+        "title": "多人協作旅行",
+        "subtitle": "邀請旅伴共同編輯行程，即時同步更新。管理成員輕而易舉，讓每一次的群體旅行都協調一致，共同創造難忘回憶。"
+      }
+    }
+  },
+  "testimonials": {
+    "prefix": "Testimonials",
+    "title": "旅人心聲",
+    "items": {
+      "chen": { "quote": "用 Youmi 規劃了日本之旅，從機票到行程全部自動安排，省下了好幾天的研究時間。介面超美的！", "name": "陳小雨", "location": "台北" },
+      "li": { "quote": "在地探索功能太棒了，帶我發現了很多當地人才知道的秘境餐廳，完全不是觀光客行程。", "name": "李明翰", "location": "高雄" },
+      "wang": { "quote": "預訂體驗非常流暢，從選擇到確認一氣呵成。客服回應也很快，讓人很有安全感。", "name": "王詩涵", "location": "台中" },
+      "zhang": { "quote": "跟朋友一起用協作功能規劃畢旅，大家可以即時編輯，不用再在群組裡吵來吵去了。", "name": "張育誠", "location": "新竹" },
+      "lin": { "quote": "AI 推薦的行程節奏很好，不會太趕也不會太鬆。Day-by-day 的規劃讓我每天都很期待。", "name": "林佳穎", "location": "台南" }
+    }
+  },
+  "cta": {
+    "availableNow": "Available Now",
+    "title1": "開始您的",
+    "title2": "精緻旅程",
+    "subtitle": "立即下載 Youmi，體驗前所未有的旅遊規劃方式。免費開始，隨時隨地探索世界。",
+    "comingSoon": "Coming Soon"
+  },
+  "footer": {
+    "description": "以極簡美學重新定義旅遊體驗，讓每一次探索都成為精心策劃的旅程。",
+    "product": "產品",
+    "features": "功能介紹",
+    "downloadApp": "下載 App",
+    "legal": "法律",
+    "privacy": "隱私權政策",
+    "terms": "服務條款",
+    "copyright": "© 2026 Youmi. All rights reserved."
+  }
+}

@@ -2,11 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import Header from "./Header";
 
 export default function HeroSection() {
+  const t = useTranslations("hero");
   const bgRef = useRef<HTMLDivElement>(null);
   const [bgLoaded, setBgLoaded] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,6 +19,11 @@ export default function HeroSection() {
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setMounted(true), 300);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -40,43 +48,63 @@ export default function HeroSection() {
 
       <Header />
 
-      <div className="relative z-10 flex min-h-screen items-center justify-between px-8 md:px-16 lg:px-24">
+      <div className="relative z-10 flex min-h-screen items-center justify-between w-full px-8 md:px-16 lg:px-24">
+      <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
         {/* Left content */}
-        <div className="flex flex-col gap-6 max-w-xl pt-20">
+        <div className={`flex flex-col gap-6 max-w-xl pt-20 transition-all duration-1000 ease-out ${
+          mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        }`}>
           <div>
             <h1 className="text-5xl md:text-6xl lg:text-7xl text-white font-light leading-tight">
-              Travel,
+              {t("title1")}
             </h1>
             <h1 className="text-5xl md:text-6xl lg:text-7xl text-white font-bold leading-tight">
-              Refined.
+              {t("title2")}
             </h1>
           </div>
 
-          <p className="text-white/80 text-base md:text-lg leading-relaxed">
-            Youmi 以簡美學重新詮釋旅遊體驗，
-            <br />
-            讓每一次探索都成為精心策劃的旅程
+          <p className="text-white/80 text-base md:text-lg leading-relaxed whitespace-pre-line">
+            {t("subtitle")}
           </p>
 
           <div className="flex items-center gap-4 mt-4 mb-4">
-            <button className="rounded-full bg-white px-8 py-3 text-sm font-semibold text-black transition-opacity hover:opacity-90">
-              免費下載
-            </button>
-            <button className="rounded-full border border-white/60 px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10">
-              探索更多
+            <span className="rounded-full bg-white/10 border border-white/20 px-8 py-3 text-sm font-semibold text-white/70 cursor-default">
+              {t("comingSoon")}
+            </span>
+            <button
+              onClick={() => {
+                const target = document.getElementById("why-youmi");
+                if (!target) return;
+                const start = window.scrollY;
+                const end = target.getBoundingClientRect().top + start;
+                const distance = end - start;
+                const duration = 800;
+                let startTime: number | null = null;
+                const easeInOutCubic = (t: number) =>
+                  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+                const step = (timestamp: number) => {
+                  if (!startTime) startTime = timestamp;
+                  const progress = Math.min((timestamp - startTime) / duration, 1);
+                  window.scrollTo(0, start + distance * easeInOutCubic(progress));
+                  if (progress < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+              }}
+              className="rounded-full border border-white/60 px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              {t("exploreMore")}
             </button>
           </div>
 
-          <p className="text-xs tracking-wide">
-            <span className="text-white/40">Available on </span>
-            <span className="text-white/70 font-medium">App Store</span>
-            <span className="text-white/40"> & </span>
-            <span className="text-white/70 font-medium">Google Play</span>
+          <p className="text-xs tracking-wide text-white/30">
+            {t("availableOn")}
           </p>
         </div>
 
         {/* Right image */}
-        <div className="hidden md:flex items-center justify-center">
+        <div className={`hidden md:flex items-center justify-center transition-all duration-1000 ease-out ${
+          mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        }`} style={{ transitionDelay: "400ms" }}>
           <Image
             src="/assets/images/mobile_app_homepage.png"
             alt="Youmi app screenshot"
@@ -86,6 +114,7 @@ export default function HeroSection() {
             loading="eager"
           />
         </div>
+      </div>
       </div>
 
       {/* Scroll indicator */}
