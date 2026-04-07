@@ -1,54 +1,70 @@
-const cards = [
-  {
-    icon: "/assets/icons/instant_planning.svg",
-    prefixTitle: "INSTANT PLANNING",
-    title: "極速規劃",
-    subtitle:
-      "AI 驅動的智慧行程規劃，數秒內生成最佳旅遊路線，省去繁瑣的前置作業。",
-  },
-  {
-    icon: "/assets/icons/curated_experience.svg",
-    prefixTitle: "CURATED EXPERIENCE",
-    title: "精緻體驗",
-    subtitle:
-      "每一個推薦都經過嚴格篩選，呈現真正值得探索的景點、餐廳與住宿。",
-  },
-  {
-    icon: "/assets/icons/worry_free_travel.svg",
-    prefixTitle: "WORRY-FREE TRAVEL",
-    title: "無憂旅程",
-    subtitle:
-      "即時客服、保險保障與緊急應變支援，讓您專注享受每一刻旅途時光。",
-  },
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+
+const cardKeys = ["planning", "experience", "worryFree"] as const;
+const cardIcons = [
+  "/assets/icons/instant_planning.svg",
+  "/assets/icons/curated_experience.svg",
+  "/assets/icons/worry_free_travel.svg",
 ];
 
 export default function WhyYoumiSection() {
+  const t = useTranslations("whyYoumi");
+  const ref = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.2 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="why-youmi" className="bg-[#121317] px-8 md:px-16 lg:px-24 py-20 md:py-28">
+    <section
+      ref={ref}
+      id="why-youmi"
+      className="min-h-screen bg-[#121317] px-8 md:px-16 lg:px-24 py-20 md:py-28 flex items-center"
+    >
       <div className="max-w-7xl mx-auto">
-        <p className="text-primary text-sm tracking-widest uppercase mb-4">
-          WHY YOUMI
-        </p>
-        <div className="mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-light leading-tight">
-            為什麼選擇
-          </h2>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-bold leading-tight">
-            Youmi
-          </h2>
+        <div
+          className={`transition-all duration-700 ease-out ${
+            visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
+          <p className="text-primary text-sm tracking-widest uppercase mb-4">
+            {t("prefix")}
+          </p>
+          <div className="mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-light leading-tight">
+              {t("title1")}
+            </h2>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl text-white font-bold leading-tight">
+              {t("title2")}
+            </h2>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {cards.map((card) => (
+          {cardKeys.map((key, i) => (
             <div
-              key={card.prefixTitle}
-              className="flex flex-col gap-4 p-8"
+              key={key}
+              className={`flex flex-col gap-4 p-8 transition-all duration-700 ease-out ${
+                visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+              }`}
+              style={{ transitionDelay: `${400 + i * 200}ms` }}
             >
               <div className="mb-2 text-primary">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={card.icon}
-                  alt={card.title}
+                  src={cardIcons[i]}
+                  alt={t(`cards.${key}.title`)}
                   width={40}
                   height={40}
                   className="text-primary"
@@ -56,11 +72,11 @@ export default function WhyYoumiSection() {
                 />
               </div>
               <p className="text-white/40 text-xs tracking-widest uppercase">
-                {card.prefixTitle}
+                {t(`cards.${key}.prefix`)}
               </p>
-              <h3 className="text-xl font-semibold text-white">{card.title}</h3>
+              <h3 className="text-xl font-semibold text-white">{t(`cards.${key}.title`)}</h3>
               <p className="text-white/60 text-sm leading-relaxed">
-                {card.subtitle}
+                {t(`cards.${key}.subtitle`)}
               </p>
             </div>
           ))}
