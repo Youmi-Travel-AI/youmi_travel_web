@@ -40,13 +40,13 @@ function FeatureRow({
   return (
     <div
       ref={ref}
-      className={`flex flex-col md:flex-row items-center gap-12 md:gap-20 ${
-        isReversed ? "md:flex-row-reverse" : ""
+      className={`flex flex-col xl:flex-row items-center gap-12 xl:gap-20 ${
+        isReversed ? "xl:flex-row-reverse" : ""
       }`}
     >
       {/* Phone image */}
       <div
-        className={`relative w-[280px] md:w-[300px] h-[560px] md:h-[600px] flex-shrink-0 transition-all duration-700 ease-out ${
+        className={`relative w-[280px] xl:w-[300px] h-[560px] xl:h-[600px] flex-shrink-0 transition-all duration-700 ease-out ${
           visible
             ? "opacity-100 translate-y-0"
             : "opacity-0 translate-y-12"
@@ -62,7 +62,7 @@ function FeatureRow({
 
       {/* Text content */}
       <div
-        className={`flex flex-col max-w-lg transition-all duration-700 ease-out ${
+        className={`flex flex-col max-w-lg mx-auto xl:mx-0 transition-all duration-700 ease-out ${
           visible
             ? "opacity-100 translate-y-0"
             : "opacity-0 translate-y-12"
