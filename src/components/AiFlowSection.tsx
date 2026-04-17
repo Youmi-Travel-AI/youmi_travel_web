@@ -24,12 +24,12 @@ export default function AiFlowSection() {
     <div ref={ref} className="flex flex-col gap-32 md:gap-40">
       {/* Row 1: Two phones left + text right */}
       <div
-        className={`flex flex-col md:flex-row items-center gap-12 md:gap-20 transition-all duration-700 ease-out ${
+        className={`flex flex-col xl:flex-row items-center gap-12 xl:gap-20 transition-all duration-700 ease-out ${
           visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
         }`}
       >
         <div className="flex items-center gap-4 flex-shrink-0">
-          <div className="relative w-[240px] md:w-[260px] h-[480px] md:h-[520px]">
+          <div className="relative w-[240px] xl:w-[260px] h-[480px] xl:h-[520px]">
             <Image
               src="/assets/images/guide.png"
               alt="Guided Input"
@@ -37,7 +37,7 @@ export default function AiFlowSection() {
               className="object-contain drop-shadow-2xl"
             />
           </div>
-          <div className="relative w-[240px] md:w-[260px] h-[480px] md:h-[520px]">
+          <div className="relative w-[240px] xl:w-[260px] h-[480px] xl:h-[520px]">
             <Image
               src="/assets/images/ai_prompt.png"
               alt="Ask AI"
@@ -47,7 +47,7 @@ export default function AiFlowSection() {
           </div>
         </div>
 
-        <div className="flex flex-col max-w-lg">
+        <div className="flex flex-col max-w-lg mx-auto xl:mx-0">
           <p className="text-primary text-sm tracking-widest uppercase font-medium">
             {t("row1.prefix")}
           </p>
@@ -68,7 +68,7 @@ export default function AiFlowSection() {
         style={{ transitionDelay: "200ms" }}
       >
         <div className="flex items-center gap-4 flex-shrink-0">
-          <div className="relative w-[240px] md:w-[260px] h-[480px] md:h-[520px]">
+          <div className="relative w-[240px] xl:w-[260px] h-[480px] xl:h-[520px]">
             <Image
               src="/assets/images/draft.png"
               alt="AI Generated Itinerary"
@@ -76,7 +76,7 @@ export default function AiFlowSection() {
               className="object-contain drop-shadow-2xl"
             />
           </div>
-          <div className="relative w-[240px] md:w-[260px] h-[480px] md:h-[520px]">
+          <div className="relative w-[240px] xl:w-[260px] h-[480px] xl:h-[520px]">
             <Image
               src="/assets/images/refine.png"
               alt="AI Chat Refinement"
@@ -86,7 +86,7 @@ export default function AiFlowSection() {
           </div>
         </div>
 
-        <div className="flex flex-col max-w-lg">
+        <div className="flex flex-col max-w-lg mx-auto xl:mx-0">
           <p className="text-primary text-sm tracking-widest uppercase font-medium">
             {t("row2.prefix")}
           </p>
