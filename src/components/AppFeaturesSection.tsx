@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import AiFlowSection from "./AiFlowSection";
+import PhoneSlider from "./PhoneSlider";
 
 const featureKeys = ["itinerary", "discovery", "collaboration"] as const;
 const featureImages = [
@@ -40,29 +40,27 @@ function FeatureRow({
   return (
     <div
       ref={ref}
-      className={`flex flex-col xl:flex-row items-center gap-12 xl:gap-20 ${
-        isReversed ? "xl:flex-row-reverse" : ""
+      className={`flex flex-col lg:flex-row items-center gap-12 lg:gap-20 ${
+        isReversed ? "lg:flex-row-reverse" : ""
       }`}
     >
       {/* Phone image */}
       <div
-        className={`relative w-[280px] xl:w-[300px] h-[560px] xl:h-[600px] flex-shrink-0 transition-all duration-700 ease-out ${
+        className={`transition-all duration-700 ease-out ${
           visible
             ? "opacity-100 translate-y-0"
             : "opacity-0 translate-y-12"
         }`}
       >
-        <Image
-          src={image}
-          alt={t(`items.${featureKey}.title`)}
-          fill
-          className="object-contain drop-shadow-2xl"
+        <PhoneSlider
+          size="large"
+          phones={[{ src: image, alt: t(`items.${featureKey}.title`) }]}
         />
       </div>
 
       {/* Text content */}
       <div
-        className={`flex flex-col max-w-lg mx-auto xl:mx-0 transition-all duration-700 ease-out ${
+        className={`flex flex-col max-w-lg mx-auto lg:mx-0 text-center lg:text-left transition-all duration-700 ease-out ${
           visible
             ? "opacity-100 translate-y-0"
             : "opacity-0 translate-y-12"
@@ -89,7 +87,7 @@ export default function AppFeaturesSection() {
     <section id="features" className="bg-[#121317] px-8 md:px-16 lg:px-24 py-20 md:py-28">
       <div className="max-w-7xl mx-auto">
         {/* Section header */}
-        <div className="text-center mb-32 md:mb-40">
+        <div className="text-center lg:text-left mb-32 md:mb-40">
           <p className="text-primary text-sm tracking-widest uppercase mb-4">
             {t("prefix")}
           </p>

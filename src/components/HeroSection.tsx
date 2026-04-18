@@ -31,13 +31,25 @@ export default function HeroSection() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+
     const handleScroll = () => {
-      if (bgRef.current) {
-        bgRef.current.style.transform = `translateY(${window.scrollY * 0.4}px)`;
-      }
+      if (!bgRef.current) return;
+      bgRef.current.style.transform = mq.matches
+        ? `translateY(${window.scrollY * 0.4}px)`
+        : "";
     };
+
+    const handleBreakpointChange = () => {
+      if (bgRef.current && !mq.matches) bgRef.current.style.transform = "";
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    mq.addEventListener("change", handleBreakpointChange);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      mq.removeEventListener("change", handleBreakpointChange);
+    };
   }, []);
 
   useEffect(() => {
