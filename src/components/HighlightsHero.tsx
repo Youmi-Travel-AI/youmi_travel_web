@@ -61,7 +61,7 @@ export default function HighlightsHero() {
   }, []);
 
   return (
-    <div className="col-start-2 col-span-2 row-start-2 row-span-2 rounded-2xl overflow-hidden relative">
+    <div className="order-first lg:order-none lg:col-start-2 lg:col-span-2 lg:row-start-2 lg:row-span-2 min-h-[360px] lg:min-h-0 rounded-2xl overflow-hidden relative">
       {/* Background images with Ken Burns zoom */}
       {slides.map((s, i) => (
         <div

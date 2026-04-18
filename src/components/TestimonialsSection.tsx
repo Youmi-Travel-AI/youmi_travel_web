@@ -5,7 +5,8 @@ import { useTranslations } from "next-intl";
 
 const testimonialKeys = ["chen", "li", "wang", "zhang", "lin"] as const;
 
-const CARD_WIDTH = 400;
+const CARD_WIDTH_MOBILE = 360;
+const CARD_WIDTH_DESKTOP = 400;
 const GAP = 24;
 const TOTAL = testimonialKeys.length;
 
@@ -31,10 +32,22 @@ export default function TestimonialsSection() {
   const [index, setIndex] = useState(CLONES + Math.floor(TOTAL / 2));
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [sectionVisible, setSectionVisible] = useState(false);
+  const [cardWidth, setCardWidth] = useState(CARD_WIDTH_DESKTOP);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () =>
+      setCardWidth(mq.matches ? CARD_WIDTH_DESKTOP : CARD_WIDTH_MOBILE);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
   const sectionRef = useRef<HTMLElement>(null);
   const isDragging = useRef(false);
   const startX = useRef(0);
-  const dragDelta = useRef(0);
+  const dragDeltaRef = useRef(0);
+  const hasDraggedRef = useRef(false);
+  const [dragOffset, setDragOffset] = useState(0);
 
   // Get real index (0..TOTAL-1) from extended index
   const getRealIndex = (i: number) => ((i - CLONES) % TOTAL + TOTAL) % TOTAL;
@@ -59,24 +72,31 @@ export default function TestimonialsSection() {
   const handlePointerDown = (e: React.PointerEvent) => {
     isDragging.current = true;
     startX.current = e.clientX;
-    dragDelta.current = 0;
+    dragDeltaRef.current = 0;
+    hasDraggedRef.current = false;
+    setDragOffset(0);
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!isDragging.current) return;
-    dragDelta.current = e.clientX - startX.current;
+    const delta = e.clientX - startX.current;
+    if (Math.abs(delta) > 5) hasDraggedRef.current = true;
+    dragDeltaRef.current = delta;
+    setDragOffset(delta);
   };
 
   const handlePointerUp = () => {
     if (!isDragging.current) return;
     isDragging.current = false;
-    if (dragDelta.current > 60) {
+    const delta = dragDeltaRef.current;
+    dragDeltaRef.current = 0;
+    setDragOffset(0);
+    if (delta > 60) {
       goTo(index - 1);
-    } else if (dragDelta.current < -60) {
+    } else if (delta < -60) {
       goTo(index + 1);
     }
-    dragDelta.current = 0;
   };
 
   // Keyboard
@@ -126,11 +146,11 @@ export default function TestimonialsSection() {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
-        <div className="overflow-hidden">
+        <div className="overflow-x-clip">
           <div
-            className={`flex items-center gap-6 ${isTransitioning ? "transition-transform duration-500 ease-out" : ""}`}
+            className={`flex items-center gap-6 ${isTransitioning && dragOffset === 0 ? "transition-transform duration-500 ease-out" : ""}`}
             style={{
-              transform: `translateX(calc(50% - ${CARD_WIDTH / 2}px - ${index * (CARD_WIDTH + GAP)}px))`,
+              transform: `translateX(calc(50% - ${cardWidth / 2}px - ${index * (cardWidth + GAP)}px + ${dragOffset}px))`,
             }}
             onTransitionEnd={handleTransitionEnd}
           >
@@ -139,12 +159,17 @@ export default function TestimonialsSection() {
               return (
                 <div
                   key={`${item.name}-${i}`}
-                  className={`flex-shrink-0 w-[360px] md:w-[400px] rounded-2xl border p-8 flex flex-col justify-between transition-all duration-500 ${
+                  className={`flex-shrink-0 w-[360px] md:w-[400px] rounded-2xl border p-8 flex flex-col justify-between ${
+                    isTransitioning && dragOffset === 0 ? "transition-all duration-500" : ""
+                  } ${
                     isActive
                       ? "scale-105 border-white/20 bg-[hsl(220,14%,13%)] opacity-100"
                       : "scale-95 border-white/5 bg-[hsl(220,14%,11%)] opacity-40"
                   }`}
-                  onClick={() => goTo(i)}
+                  onClick={() => {
+                    if (hasDraggedRef.current) return;
+                    goTo(i);
+                  }}
                 >
                   <div>
                     {/* Stars */}

@@ -5,9 +5,9 @@ import { useTranslations } from "next-intl";
 
 const cardKeys = ["planning", "experience", "worryFree"] as const;
 const cardIcons = [
-  "/assets/icons/instant_planning.svg",
-  "/assets/icons/curated_experience.svg",
-  "/assets/icons/worry_free_travel.svg",
+  "/assets/icons/ai.svg",
+  "/assets/icons/plan.svg",
+  "/assets/icons/travel.svg",
 ];
 
 export default function WhyYoumiSection() {
@@ -34,7 +34,7 @@ export default function WhyYoumiSection() {
     >
       <div className="max-w-7xl mx-auto">
         <div
-          className={`transition-all duration-700 ease-out ${
+          className={`text-center lg:text-left transition-all duration-700 ease-out ${
             visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
@@ -51,11 +51,11 @@ export default function WhyYoumiSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {cardKeys.map((key, i) => (
             <div
               key={key}
-              className={`flex flex-col gap-4 p-8 transition-all duration-700 ease-out ${
+              className={`flex flex-col items-center text-center lg:items-start lg:text-left gap-4 p-8 transition-all duration-700 ease-out ${
                 visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
               style={{ transitionDelay: `${400 + i * 200}ms` }}
@@ -75,7 +75,7 @@ export default function WhyYoumiSection() {
                 {t(`cards.${key}.prefix`)}
               </p>
               <h3 className="text-xl font-semibold text-white">{t(`cards.${key}.title`)}</h3>
-              <p className="text-white/60 text-sm leading-relaxed">
+              <p className="text-white/60 text-sm leading-relaxed max-w-md text-pretty">
                 {t(`cards.${key}.subtitle`)}
               </p>
             </div>

@@ -22,19 +22,19 @@
     "title2": "Youmi",
     "cards": {
       "planning": {
-        "prefix": "INSTANT PLANNING",
-        "title": "極速規劃",
-        "subtitle": "AI 驅動的智慧行程規劃，數秒內生成最佳旅遊路線，省去繁瑣的前置作業。"
+        "prefix": "CONVERSATIONAL AI",
+        "title": "會對話的 AI 規劃",
+        "subtitle": "不只是一次生成，跟 AI 來回討論、即時調整，直到行程完全符合你的期待。"
       },
       "experience": {
-        "prefix": "CURATED EXPERIENCE",
-        "title": "精緻體驗",
-        "subtitle": "每一個推薦都經過嚴格篩選，呈現真正值得探索的景點、餐廳與住宿。"
+        "prefix": "ALL-IN-ONE WORKSPACE",
+        "title": "探索、規劃、協作一站式",
+        "subtitle": "不用在地圖、筆記、聊天室之間來回切換，所有旅程決策都在同一個空間完成。"
       },
       "worryFree": {
-        "prefix": "WORRY-FREE TRAVEL",
-        "title": "無憂旅程",
-        "subtitle": "即時客服、保險保障與緊急應變支援，讓您專注享受每一刻旅途時光。"
+        "prefix": "BUILT FOR REAL TRIPS",
+        "title": "為真實決策而生",
+        "subtitle": "自動優化路線、時間與節奏，每一天都可執行，不是紙上談兵的範本。"
       }
     }
   },
