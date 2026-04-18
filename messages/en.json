@@ -22,19 +22,19 @@
     "title2": "Youmi",
     "cards": {
       "planning": {
-        "prefix": "INSTANT PLANNING",
-        "title": "Instant Planning",
-        "subtitle": "AI-powered itinerary planning generates optimal travel routes in seconds, eliminating tedious preparation."
+        "prefix": "CONVERSATIONAL AI",
+        "title": "AI That Works With You",
+        "subtitle": "Not one-shot generation - chat back and forth with AI, refine in real time, until your itinerary truly fits what you want."
       },
       "experience": {
-        "prefix": "CURATED EXPERIENCE",
-        "title": "Curated Experience",
-        "subtitle": "Every recommendation is carefully selected, presenting truly worthwhile attractions, restaurants, and accommodations."
+        "prefix": "ALL-IN-ONE WORKSPACE",
+        "title": "Discover, Plan, Collaborate",
+        "subtitle": "No more switching between maps, notes, and chat - every travel decision happens in one unified space."
       },
       "worryFree": {
-        "prefix": "WORRY-FREE TRAVEL",
-        "title": "Worry-Free Travel",
-        "subtitle": "Real-time support, insurance coverage, and emergency assistance so you can focus on enjoying every moment."
+        "prefix": "BUILT FOR REAL TRIPS",
+        "title": "Built for Real Decisions",
+        "subtitle": "Auto-optimized routes, timing, and daily pacing - d every day is truly executable, not just a template on paper."
       }
     }
   },

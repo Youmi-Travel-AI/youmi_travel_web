@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import PhoneSlider from "./PhoneSlider";
 
 export default function AiFlowSection() {
   const t = useTranslations("features.aiFlow");
@@ -24,30 +24,18 @@ export default function AiFlowSection() {
     <div ref={ref} className="flex flex-col gap-32 md:gap-40">
       {/* Row 1: Two phones left + text right */}
       <div
-        className={`flex flex-col xl:flex-row items-center gap-12 xl:gap-20 transition-all duration-700 ease-out ${
+        className={`flex flex-col lg:flex-row items-center gap-12 transition-all duration-700 ease-out ${
           visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
         }`}
       >
-        <div className="flex items-center gap-4 flex-shrink-0">
-          <div className="relative w-[240px] xl:w-[260px] h-[480px] xl:h-[520px]">
-            <Image
-              src="/assets/images/guide.png"
-              alt="Guided Input"
-              fill
-              className="object-contain drop-shadow-2xl"
-            />
-          </div>
-          <div className="relative w-[240px] xl:w-[260px] h-[480px] xl:h-[520px]">
-            <Image
-              src="/assets/images/ai_prompt.png"
-              alt="Ask AI"
-              fill
-              className="object-contain drop-shadow-2xl"
-            />
-          </div>
-        </div>
+        <PhoneSlider
+          phones={[
+            { src: "/assets/images/guide.png", alt: "Guided Input" },
+            { src: "/assets/images/ai_prompt.png", alt: "Ask AI" },
+          ]}
+        />
 
-        <div className="flex flex-col max-w-lg mx-auto xl:mx-0">
+        <div className="flex flex-col max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
           <p className="text-primary text-sm tracking-widest uppercase font-medium">
             {t("row1.prefix")}
           </p>
@@ -62,31 +50,19 @@ export default function AiFlowSection() {
 
       {/* Row 2: Text left + two phones right (reversed) */}
       <div
-        className={`flex flex-col md:flex-row-reverse items-center gap-12 md:gap-20 transition-all duration-700 ease-out ${
+        className={`flex flex-col lg:flex-row-reverse items-center gap-12 transition-all duration-700 ease-out ${
           visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
         }`}
         style={{ transitionDelay: "200ms" }}
       >
-        <div className="flex items-center gap-4 flex-shrink-0">
-          <div className="relative w-[240px] xl:w-[260px] h-[480px] xl:h-[520px]">
-            <Image
-              src="/assets/images/draft.png"
-              alt="AI Generated Itinerary"
-              fill
-              className="object-contain drop-shadow-2xl"
-            />
-          </div>
-          <div className="relative w-[240px] xl:w-[260px] h-[480px] xl:h-[520px]">
-            <Image
-              src="/assets/images/refine.png"
-              alt="AI Chat Refinement"
-              fill
-              className="object-contain drop-shadow-2xl"
-            />
-          </div>
-        </div>
+        <PhoneSlider
+          phones={[
+            { src: "/assets/images/draft.png", alt: "AI Generated Itinerary" },
+            { src: "/assets/images/refine.png", alt: "AI Chat Refinement" },
+          ]}
+        />
 
-        <div className="flex flex-col max-w-lg mx-auto xl:mx-0">
+        <div className="flex flex-col max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
           <p className="text-primary text-sm tracking-widest uppercase font-medium">
             {t("row2.prefix")}
           </p>
